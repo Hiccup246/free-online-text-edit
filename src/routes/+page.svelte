@@ -79,7 +79,7 @@
 			const prettyValue = JSON.stringify(JSON.parse(textAreaElement.value), null, 2);
 
 			textAreaElement.value = prettyValue;
-		} catch (_error) {
+		} catch {
 			alert('You can only pritty print valid JSON!');
 		}
 	}
@@ -109,9 +109,9 @@
 		aria-label="text edit"
 		bind:this={textAreaElement}
 		autofocus
-		on:input={(e) => setMetrics(e)}
+		oninput={(e) => setMetrics(e)}
 		class="textarea"
-	/>
+	></textarea>
 
 	<footer class="footer">
 		<james-watt-calling-card modal-bg-color="#F3EFE0">
@@ -120,9 +120,9 @@
 
 		<div class="text-actions">
 			<div class="text-action-buttons">
-				<button class="download-text-button" on:click={() => downloadToTxt()}>Download Txt</button>
+				<button class="download-text-button" onclick={() => downloadToTxt()}>Download Txt</button>
 
-				<button class="format-json-button" title="JSON Pretty Print" on:click={() => prettyPrint()}
+				<button class="format-json-button" title="JSON Pretty Print" onclick={() => prettyPrint()}
 					>PP</button
 				>
 			</div>
@@ -132,7 +132,7 @@
 				type="text"
 				maxlength="50"
 				placeholder="Txt filename"
-				on:input={(e) => (currentFileName = e.currentTarget.value)}
+				oninput={(e) => (currentFileName = e.currentTarget.value)}
 			/>
 		</div>
 
